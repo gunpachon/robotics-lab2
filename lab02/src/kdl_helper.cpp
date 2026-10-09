@@ -12,7 +12,6 @@
 
 namespace lab02
 {
-
 KdlHelper::KdlHelper(const std::string & urdf_xml)
 : rng_(std::random_device{}())
 {
@@ -27,7 +26,6 @@ KdlHelper::KdlHelper(const std::string & urdf_xml)
 
   const unsigned int n = tree_.getNrOfJoints();
   joint_names_.resize(n);
-  // Default range for continuous joints (no limits in the URDF)
   lower_ = Eigen::VectorXd::Constant(n, -M_PI);
   upper_ = Eigen::VectorXd::Constant(n, M_PI);
 
@@ -76,7 +74,6 @@ Eigen::MatrixXd KdlHelper::jacobian(const Eigen::VectorXd & q, const std::string
   if (jac_solver_->JntToJac(q_kdl, jac, frame) < 0) {
     throw std::runtime_error("Jacobian solver failed for frame '" + frame + "'");
   }
-  // KDL::Jacobian already stores its values in an Eigen 6 x n matrix
   return jac.data;
 }
 
@@ -100,4 +97,4 @@ std::string readFile(const std::string & path)
   return buffer.str();
 }
 
-}  // namespace lab02
+}

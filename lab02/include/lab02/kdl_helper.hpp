@@ -13,9 +13,6 @@
 
 namespace lab02
 {
-
-// Wraps a KDL tree built from a URDF string. All joint vectors q are indexed
-// like the KDL tree: q[i] belongs to jointNames()[i].
 class KdlHelper
 {
 public:
@@ -27,14 +24,10 @@ public:
   const Eigen::VectorXd & lowerLimits() const {return lower_;}
   const Eigen::VectorXd & upperLimits() const {return upper_;}
 
-  // Pose of `frame` expressed in the root frame of the tree
   Eigen::Isometry3d fk(const Eigen::VectorXd & q, const std::string & frame);
 
-  // 6 x n Jacobian of `frame`: rows are [vx vy vz wx wy wz], expressed in the
-  // root frame, with the origin of `frame` as reference point
   Eigen::MatrixXd jacobian(const Eigen::VectorXd & q, const std::string & frame);
 
-  // Uniformly random configuration within the joint limits
   Eigen::VectorXd randomConfig();
 
 private:
@@ -48,7 +41,6 @@ private:
   std::mt19937 rng_;
 };
 
-// Reads a whole file (e.g. the URDF written by the launch file) into a string
 std::string readFile(const std::string & path);
 
-}  // namespace lab02
+}

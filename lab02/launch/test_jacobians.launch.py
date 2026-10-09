@@ -7,7 +7,6 @@ from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
-
 def _launch_setup(context):
     urdf_file = LaunchConfiguration("urdf_file").perform(context)
     xacro_file = os.path.join(get_package_share_directory("rrbot"), "urdf", "rrbot.urdf.xacro")
@@ -25,7 +24,6 @@ def _launch_setup(context):
             }],
         )
     ]
-
 
 def generate_launch_description():
     return LaunchDescription([
